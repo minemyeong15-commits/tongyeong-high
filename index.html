@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>통영고등학교 스마트 플랫폼</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-800">
+
+    <!-- 상단 헤더 -->
+    <header class="bg-blue-900 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <img src="logo.png" alt="통영고등학교 마크" class="w-14 h-14 object-contain bg-white rounded-full p-1 shadow">
+                <div>
+                    <h1 class="text-xl font-bold">통영고등학교</h1>
+                    <p class="text-xs text-blue-200">학생·선생님 통합 지원 시스템</p>
+                </div>
+            </div>
+            <nav class="flex space-x-2 text-sm font-medium">
+                <button onclick="switchTab('faq')" id="btn-faq" class="px-3 py-2 rounded-lg bg-blue-800 text-white transition">예상 질문</button>
+                <button onclick="switchTab('lost')" id="btn-lost" class="px-3 py-2 rounded-lg hover:bg-blue-800 transition">분실물 센터</button>
+                <button onclick="switchTab('uniform')" id="btn-uniform" class="px-3 py-2 rounded-lg hover:bg-blue-800 transition">교복 대여소</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="max-w-5xl mx-auto px-4 py-8">
+
+        <!-- 1. 예상 질문 탭 -->
+        <section id="tab-faq" class="space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-lg font-bold text-blue-900 mb-2">💡 학교생활 및 학습 예상 질문 (FAQ)</h2>
+                <p class="text-sm text-slate-500 mb-6">학생들과 선생님들이주로 궁금해하는 내용과 예상 질문 모음입니다.</p>
+                
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <h3 class="font-semibold text-blue-800">Q. 교복 대여는 어디서 어떻게 하나요?</h3>
+                        <p class="text-sm text-slate-600 mt-1">상단 메뉴의 '교복 대여소' 탭에서 현재 남은 수량을 확인하고 대여 신청을 누른 뒤 교실실을 방문하여 수령할 수 있습니다.</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <h3 class="font-semibold text-blue-800">Q. 학교에서 물건을 잃어버렸을 때는 어떻게 하나요?</h3>
+                        <p class="text-sm text-slate-600 mt-1">'분실물 센터' 탭에서 사진을 찍어 등록하면 누구나 현재 등록된 분실물 현황을 실시간으로 확인할 수 있습니다.</p>
+                    </div>
+                    <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+                        <h3 class="font-semibold text-blue-800">Q. 이번 시험 대비 핵심 예상 문제는 어디서 보나요?</h3>
+                        <p class="text-sm text-slate-600 mt-1">각 과목별 선생님들께서 안내해주신 학습 자료와 연계하여 추후 업데이트될 예정입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 분실물 센터 탭 -->
+        <section id="tab-lost" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-lg font-bold text-blue-900 mb-2">🔍 분실물 현황 및 등록</h2>
+                <p class="text-sm text-slate-500 mb-6">습득한 물건이나 잃어버린 물건의 사진과 정보를 등록해주세요.</p>
+                
+                <!-- 등록 폼 -->
+                <form id="lostForm" class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <input type="text" id="itemName" placeholder="물품 이름 (예: 무선 이어폰)" required class="px-3 py-2 border rounded-lg text-sm">
+                    <input type="text" id="itemLocation" placeholder="습득/분실 장소 (예: 2학년 교실)" required class="px-3 py-2 border rounded-lg text-sm">
+                    <input type="file" id="itemImage" accept="image/*" required class="text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                    <button type="submit" class="md:col-span-3 bg-blue-900 text-white py-2 rounded-lg font-medium text-sm hover:bg-blue-800 transition">분실물 등록하기</button>
+                </form>
+
+                <!-- 분실물 목록 -->
+                <div id="lostList" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <!-- 자바스크립트로 동적 생성됨 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. 교복 대여소 탭 -->
+        <section id="tab-uniform" class="hidden space-y-6">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                <h2 class="text-lg font-bold text-blue-900 mb-2">👕 교복실 현황 및 대여 시스템</h2>
+                <p class="text-sm text-slate-500 mb-6">현재 교복실에 구비된 교복 현황을 확인하고 대여를 신청할 수 있습니다.</p>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700">
+                                <th class="p-3 rounded-l-lg">교복 종류</th>
+                                <th class="p-3">사이즈</th>
+                                <th class="p-3">잔여 수량</th>
+                                <th class="p-3 text-center rounded-r-lg">대여 신청</th>
+                            </tr>
+                        </thead>
+                        <tbody id="uniformTable" class="divide-y divide-slate-100">
+                            <!-- 자바스크립트로 동적 생성됨 -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 자바스크립트 기능 구현 -->
+    <script>
+        // 탭 전환 함수
+        function switchTab(tabName) {
+            ['faq', 'lost', 'uniform'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`btn-${t}`).classList.remove('bg-blue-800', 'text-white');
+                document.getElementById(`btn-${t}`).classList.add('hover:bg-blue-800');
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            document.getElementById(`btn-${tabName}`).classList.add('bg-blue-800', 'text-white');
+        }
+
+        // 분실물 데이터 관리 (localStorage 이용)
+        let lostItems = JSON.parse(localStorage.getItem('lostItems')) || [
+            { name: '체육복 상의', location: '운동장', image: 'https://images.unsplash.com/photo-1589571894960-20bbe2828d12?w=300&auto=format&fit=crop&q=60' }
+        ];
+
+        function renderLostItems() {
+            const list = document.getElementById('lostList');
+            list.innerHTML = '';
+            lostItems.forEach((item, index) => {
+                list.innerHTML += `
+                    <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm flex flex-col">
+                        <img src="${item.image}" alt="분실물 이미지" class="w-full h-40 object-cover">
+                        <div class="p-4 flex flex-col flex-grow justify-between">
+                            <div>
+                                <h3 class="font-bold text-slate-800">${item.name}</h3>
+                                <p class="text-xs text-slate-500 mt-1">📍 장소: ${item.location}</p>
+                            </div>
+                            <button onclick="deleteItem(${index})" class="mt-4 text-xs bg-red-50 text-red-600 py-1.5 rounded-lg border border-red-100 hover:bg-red-100 transition">찾았어요 (삭제)</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        document.getElementById('lostForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('itemName').value;
+            const location = document.getElementById('itemLocation').value;
+            const imageFile = document.getElementById('itemImage').files[0];
+
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                lostItems.push({ name, location, image: event.target.result });
+                localStorage.setItem('lostItems', JSON.stringify(lostItems));
+                renderLostItems();
+                document.getElementById('lostForm').reset();
+            };
+            if (imageFile) {
+                reader.readAsDataURL(imageFile);
+            }
+        });
+
+        function deleteItem(index) {
+            lostItems.splice(index, 1);
+            localStorage.setItem('lostItems', JSON.stringify(lostItems));
+            renderLostItems();
+        }
+
+        // 교복 대여 데이터 관리
+        let uniforms = [
+            { type: '동복 자켓', size: '95 (M)', count: 3 },
+            { type: '동복 자켓', size: '100 (L)', count: 5 },
+            { type: '와이셔츠', size: '95 (M)', count: 2 },
+            { type: '체육복 바지', size: '100 (L)', count: 4 }
+        ];
+
+        function renderUniforms() {
+            const tbody = document.getElementById('uniformTable');
+            tbody.innerHTML = '';
+            uniforms.forEach((u, idx) => {
+                tbody.innerHTML += `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-medium">${u.type}</td>
+                        <td class="p-3 text-slate-600">${u.size}</td>
+                        <td class="p-3 text-slate-600">${u.count}벌</td>
+                        <td class="p-3 text-center">
+                            <button onclick="rentUniform(${idx})" class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-medium rounded-md border border-blue-200 hover:bg-blue-100 transition">대여신청</button>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function rentUniform(idx) {
+            if (uniforms[idx].count > 0) {
+                uniforms[idx].count -= 1;
+                renderUniforms();
+                alert('대여 신청이 완료되었습니다! 교실실을 방문하여 수령해주세요.');
+            } else {
+                alert('현재 남은 수량이 없습니다.');
+            }
+        }
+
+        // 초기 렌더링
+        renderLostItems();
+        renderUniforms();
+    </script>
+</body>
+</html>
